@@ -2,7 +2,6 @@ name: taskly-app-node
 
 services:
   postgres:
-    container_name: taskly-app-node-postgres
     image: postgres:17-alpine
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?Copy .env.example to .env}
@@ -20,8 +19,6 @@ services:
       start_period: 10s
     restart: unless-stopped
   backend:
-    container_name: taskly-app-node-backend
-    image: taskly-app-node-backend
     build: ./backend
     ports:
       - "127.0.0.1:${API_PORT:?Copy .env.example to .env}:8000"
@@ -42,8 +39,6 @@ services:
       start_period: 10s
     restart: unless-stopped
   frontend:
-    container_name: taskly-app-node-frontend
-    image: taskly-app-node-frontend
     build: ./frontend
     ports:
       - "127.0.0.1:${WEB_PORT:?Copy .env.example to .env}:80"
@@ -59,5 +54,6 @@ services:
 
 volumes:
   taskly-app-node-postgres-data:
-    # Keep the existing database when renaming the Compose project.
-    name: taskly-app-main_postgres-data
+    # Default keeps the existing local database; scripts/dev-stack.sh sets a
+    # per-checkout name so parallel worktrees do not share one database.
+    name: ${POSTGRES_VOLUME:-taskly-app-main_postgres-data}
