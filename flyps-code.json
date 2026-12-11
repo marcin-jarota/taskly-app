@@ -1,0 +1,19 @@
+{
+  "scripts": [
+    {
+      "id": "stack",
+      "name": "Dev stack",
+      "command": "./scripts/dev-stack.sh",
+      "icon": "play",
+      "runOnWorktreeCreate": false,
+      "autoOpenPreview": true
+    }
+  ],
+  "flyps": {
+    "servers": [
+      { "name": "Web", "port": "WEB_PORT", "type": "app" },
+      { "name": "API", "port": "API_PORT", "type": "backend" },
+      { "name": "Postgres", "port": "DB_PORT", "type": "backend" }
+    ]
+  }
+}

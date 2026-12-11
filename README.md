@@ -20,6 +20,8 @@ Application: http://localhost:8080. API: http://localhost:8000/docs.
 docker compose down
 ```
 
+Several checkouts on one machine (git worktrees, Flyps Code threads): run `./scripts/dev-stack.sh` instead. It runs the same stack in the foreground under a name and database volume unique to the checkout, on the ports from `WEB_PORT` / `API_PORT` / `DB_PORT`. `flyps-code.json` registers it as the "Dev stack" script, with the three servers shown in the Flyps Code Servers panel.
+
 ## Frontend
 
 React + TypeScript + Vite. Tests: Vitest + React Testing Library.
